@@ -1,0 +1,108 @@
+/*!
+ * Wave Progress — an animated, looping progress bar
+ * MIT License · https://github.com/[YOUR-USERNAME]/wave-progress
+ */
+
+/* Animatable custom properties (progress 0–100) */
+@property --wp  { syntax: '<number>';  inherits: true; initial-value: 0; }
+@property --wpi { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+.wave-pb {
+  /* ---- Customize these ---- */
+  --wave-sky-top:     #CAA165;
+  --wave-sky-bottom:  #B38545;
+  --wave-sea-top:     #003DFF;
+  --wave-sea-bottom:  #009DAF;
+  --wave-sea-deep:    #002BB5;
+  --wave-ground:      #82A0B0;
+  --wave-foam:        #FFFFFF;
+  --wave-text-on-sea: #FFFFFF;
+  --wave-text-on-foam:#3D4350;
+  --wave-radius:      12px;
+  --wave-shadow:      0 10px 24px -12px rgb(0 43 181 / .35);
+  --wave-loop:        13s;     /* one full cycle */
+  /* ------------------------- */
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 556 / 71;
+  border-radius: var(--wave-radius);
+  overflow: hidden;
+  box-shadow: var(--wave-shadow);
+}
+
+.wave-pb__sky {
+  flex: 20;
+  background: linear-gradient(var(--wave-sky-top), var(--wave-sky-bottom));
+}
+
+.wave-pb__sea {
+  flex: 31;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--wave-sea-deep), var(--wave-sea-deep)) bottom / 100% 41.94% no-repeat,
+    linear-gradient(var(--wave-sea-top), var(--wave-sea-bottom));
+}
+
+.wave-pb__ground {
+  flex: 20;
+  background: var(--wave-ground);
+}
+
+.wave-pb__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wave-pb__front { transform: translateX(calc(var(--wp) * 5.8px)); }
+.wave-pb__foam  { fill: var(--wave-foam); animation: wave-lap 1.8s ease-in-out infinite; }
+
+/* Percentage label: light over the water, dark where the foam has reached it */
+.wave-pb__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 2.3%;
+  font: 600 clamp(11px, 2.4cqi, 20px) / 1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--wave-text-on-sea);
+  pointer-events: none;
+}
+.wave-pb__label::after { counter-reset: wp var(--wpi); content: counter(wp) "%"; }
+.wave-pb__label--foam {
+  color: var(--wave-text-on-foam);
+  clip-path: inset(0 calc(101.5% - var(--wp) * 1.0432%) 0 0);
+}
+
+/* Looping mode: fill → hold → quick fade out → reset → fade in */
+.wave-pb--loop {
+  animation:
+    wave-run  var(--wave-loop) linear infinite,
+    wave-fade var(--wave-loop) ease-in-out infinite;
+}
+
+@keyframes wave-run {
+  0%, 8%    { --wp: 0;   --wpi: 0;   animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  80%, 100% { --wp: 100; --wpi: 100; }
+}
+@keyframes wave-fade {
+  0%       { opacity: 0; }
+  6%, 88%  { opacity: 1; }
+  92%, 100%{ opacity: 0; }
+}
+@keyframes wave-lap {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-pb--loop { animation: none; --wp: 60; --wpi: 60; }
+  .wave-pb__foam { animation: none; }
+}

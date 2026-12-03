@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Progress</title>
+<link rel="stylesheet" href="wave-progress.css">
+<style>
+  body { margin: 0; background: #fff; color: #1B1F27; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px; display: grid; gap: 32px; }
+  h1 { margin: 0; font-size: 32px; letter-spacing: -0.02em; }
+  p { margin: 0; color: #4A5160; line-height: 1.6; }
+  pre { margin: 0; background: #F4F5F7; border-radius: 10px; padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  a { color: #002BB5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wave Progress</h1>
+  <p>An animated, looping progress bar in plain HTML and CSS. No JavaScript, no dependencies.</p>
+
+<div class="wave-pb wave-pb--loop" role="progressbar" aria-label="Loading" aria-busy="true">
+  <div class="wave-pb__sky"></div>
+  <div class="wave-pb__sea">
+    <svg class="wave-pb__art" viewBox="0 0 556 31" preserveAspectRatio="none" aria-hidden="true">
+      <g class="wave-pb__front">
+        <path class="wave-pb__foam" d="M-620 32V0H0C-9.43 0-12.16 20.67-17.02 31L-17.5 32H-620Z"/>
+      </g>
+    </svg>
+    <span class="wave-pb__label" aria-hidden="true"></span>
+    <span class="wave-pb__label wave-pb__label--foam" aria-hidden="true"></span>
+  </div>
+  <div class="wave-pb__ground"></div>
+</div>
+
+  <h2>Use it</h2>
+  <p>Add <code>wave-progress.css</code> to your page, then paste this markup:</p>
+  <pre><code>&lt;div class=&quot;wave-pb wave-pb--loop&quot; role=&quot;progressbar&quot; aria-label=&quot;Loading&quot; aria-busy=&quot;true&quot;&gt;
+  &lt;div class=&quot;wave-pb__sky&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;wave-pb__sea&quot;&gt;
+    &lt;svg class=&quot;wave-pb__art&quot; viewBox=&quot;0 0 556 31&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;g class=&quot;wave-pb__front&quot;&gt;
+        &lt;path class=&quot;wave-pb__foam&quot; d=&quot;M-620 32V0H0C-9.43 0-12.16 20.67-17.02 31L-17.5 32H-620Z&quot;/&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;wave-pb__label&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;wave-pb__label wave-pb__label--foam&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;wave-pb__ground&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p>Customize colors and timing with the CSS variables at the top of <code>wave-progress.css</code>. Source on <a href="https://github.com/[YOUR-USERNAME]/wave-progress">GitHub</a>.</p>
+</main>
+</body>
+</html>
